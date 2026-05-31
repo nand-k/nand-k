@@ -16,8 +16,6 @@ import java.util.List;
 import java.util.Map;
 
 public class BookingService {
-
-    // in-memory store for bookings
     private Map<String, Booking> bookingMap;
     private BranchService branchService;
 
@@ -29,7 +27,6 @@ public class BookingService {
     // rent a vehicle for a time slot, returns booked price or -1 if no availability
     public int rentVehicle(VehicleType type, LocalDateTime start, LocalDateTime end, SelectionCriteria criteria) {
 
-        // validations inline
         if (start.isBefore(LocalDateTime.now())) {
             throw new RuntimeException("Past dates are not allowed");
         }
@@ -49,7 +46,6 @@ public class BookingService {
             throw new RuntimeException("Max booking is 5 days");
         }
 
-        // get all branches and all bookings
         List<Branch> branches = branchService.getAllBranches();
         List<Booking> allBookings = new ArrayList<>();
         for (Map.Entry<String, Booking> entry : bookingMap.entrySet()) {
@@ -65,7 +61,6 @@ public class BookingService {
             return -1;
         }
 
-        // calculate price and create booking
         int pricePerHour = chosen.getPriceMap().get(type);
         int totalPrice = pricePerHour * (int) hours;
 
@@ -75,7 +70,6 @@ public class BookingService {
         return totalPrice;
     }
 
-    // return all bookings
     public List<Booking> getAllBookings() {
         List<Booking> list = new ArrayList<>();
         for (Map.Entry<String, Booking> entry : bookingMap.entrySet()) {

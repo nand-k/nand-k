@@ -30,19 +30,16 @@ public class RentKartSystem {
         return instance;
     }
 
-    // onboard a new branch
     public void addBranch(String name) {
         branchService.addBranch(name);
         System.out.println("Branch added: " + name);
     }
 
-    // add vehicles of a type to a branch
     public void addVehicle(String branchName, VehicleType type, int count, int pricePerHour) {
         branchService.addVehicle(branchName, type, count, pricePerHour);
         System.out.println("Added " + count + " " + type + " to " + branchName + " at Rs " + pricePerHour + " per hour");
     }
 
-    // rent a vehicle
     public void rentVehicle(VehicleType type, LocalDateTime start, LocalDateTime end, SelectionCriteria criteria) {
         int price = bookingService.rentVehicle(type, start, end,criteria);
         if (price == -1) {
@@ -52,11 +49,9 @@ public class RentKartSystem {
         }
     }
 
-    // display all currently booked vehicles across branches
     public void getAllBookedVehicles() {
         List<Booking> bookings = bookingService.getAllBookings();
         System.out.println("---- Booked Vehicles ----");
-        // group bookings by branch
         Map<String, List<Booking>> byBranch = new java.util.HashMap<>();
         for (int i = 0; i < bookings.size(); i++) {
             Booking b = bookings.get(i);
@@ -75,7 +70,6 @@ public class RentKartSystem {
         }
     }
 
-    // display all available vehicles across branches
     public void getAllAvailableVehicles() {
         List<Branch> branches = branchService.getAllBranches();
         List<Booking> allBookings = bookingService.getAllBookings();
@@ -89,7 +83,6 @@ public class RentKartSystem {
                 VehicleType type = entry.getKey();
                 int totalCount = entry.getValue();
 
-                // count how many of this type at this branch are currently booked
                 int bookedCount = 0;
                 for (int j = 0; j < allBookings.size(); j++) {
                     Booking b = allBookings.get(j);

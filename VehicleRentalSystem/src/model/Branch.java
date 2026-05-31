@@ -8,9 +8,7 @@ import java.util.Map;
 public class Branch {
 
     private String name;
-    // vehicle type -> total count at this branch
     private Map<VehicleType, Integer> inventory;
-    // vehicle type -> price per hour at this branch
     private Map<VehicleType, Integer> priceMap;
 
     public Branch(String name) {
@@ -31,9 +29,7 @@ public class Branch {
         return priceMap;
     }
 
-    // add vehicles of a type with price
     public void addVehicle(VehicleType type, int count, int pricePerHour) {
-        // if type already exists just add count, keep existing price
         if (inventory.containsKey(type)) {
             inventory.put(type, inventory.get(type) + count);
         } else {

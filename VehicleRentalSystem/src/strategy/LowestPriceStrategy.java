@@ -18,19 +18,13 @@ public class LowestPriceStrategy implements VehicleSelectionStrategy {
 
         Branch bestBranch = null;
         int bestPrice = Integer.MAX_VALUE;
-
-        // loop all branches and find cheapest one with available vehicle
         for (int i = 0; i < branches.size(); i++) {
             Branch branch = branches.get(i);
-
-            // skip if branch doesn't have this vehicle type
             if (!branch.getInventory().containsKey(type)) {
                 continue;
             }
 
             int totalCount = branch.getInventory().get(type);
-
-            // count how many of this type at this branch are booked in the given slot
             int bookedCount = 0;
             for (Booking b : existingBookings) {
                 if (!b.getBranchName().equals(branch.getName())) {
@@ -39,8 +33,8 @@ public class LowestPriceStrategy implements VehicleSelectionStrategy {
                 if (b.getType() != type) {
                     continue;
                 }
-
-                // overlap check: existing.start < newEnd && newStart < existing.end
+                //s1 e1
+                //s2 e2
                 if (b.getStart().isBefore(end) && start.isBefore(b.getEnd())) {
                     bookedCount++;
                 }

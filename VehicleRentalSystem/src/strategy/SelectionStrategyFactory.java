@@ -7,8 +7,8 @@ public class SelectionStrategyFactory {
         switch (criteria) {
             case LOWEST_PRICE:
                 return new LowestPriceStrategy();
-            default:
-                throw new RuntimeException("Unknown criteria: " + criteria);
+            default: //default strategy is Lowest price strategy
+                return new LowestPriceStrategy();
         }
     }
 }
